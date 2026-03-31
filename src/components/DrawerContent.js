@@ -1,46 +1,47 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { View, StyleSheet } from 'react-native'
 import { DrawerItem, DrawerContentScrollView } from '@react-navigation/drawer'
 import {
   Avatar,
   Title,
   Caption,
-  Paragraph,
   Drawer,
   Text,
   TouchableRipple,
   Switch,
 } from 'react-native-paper'
+import firebase from 'firebase/compat/app'
+import 'firebase/compat/auth'
 import { SettingsIcon } from '../assets/icons'
 
 export default function DrawerContent() {
+  const [user, setUser] = useState(null)
+
+  useEffect(() => {
+    const unsubscribe = firebase.auth().onAuthStateChanged((firebaseUser) => {
+      setUser(firebaseUser)
+    })
+    return unsubscribe
+  }, [])
+
+  const displayName = user?.displayName || 'User'
+  const email = user?.email || ''
+  const photoURL = user?.photoURL || null
+
   return (
     <DrawerContentScrollView>
       <View style={styles.drawerContent}>
         <View style={styles.userInfoSection}>
-          <Avatar.Image
-            size={80}
-            source={{
-              uri:
-                'https://pbs.twimg.com/profile_images/1195087399661056019/pYAaQSJS_400x400.jpg',
-            }}
-          />
-          <Title style={styles.title}>Tony Hook</Title>
-          <Caption style={styles.caption}>@tony_venits</Caption>
-          <View style={styles.row}>
-            <View style={styles.section}>
-              <Paragraph style={[styles.paragraph, styles.caption]}>
-                54
-              </Paragraph>
-              <Caption style={styles.caption}>Following</Caption>
-            </View>
-            <View style={styles.section}>
-              <Paragraph style={[styles.paragraph, styles.caption]}>
-                199
-              </Paragraph>
-              <Caption style={styles.caption}>Followers</Caption>
-            </View>
-          </View>
+          {photoURL ? (
+            <Avatar.Image size={80} source={{ uri: photoURL }} />
+          ) : (
+            <Avatar.Text
+              size={80}
+              label={displayName.charAt(0).toUpperCase()}
+            />
+          )}
+          <Title style={styles.title}>{displayName}</Title>
+          <Caption style={styles.caption}>{email}</Caption>
         </View>
         <Drawer.Section style={styles.drawerSection}>
           <DrawerItem
@@ -78,20 +79,6 @@ const styles = StyleSheet.create({
   caption: {
     fontSize: 14,
     lineHeight: 14,
-  },
-  row: {
-    marginTop: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  section: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginRight: 15,
-  },
-  paragraph: {
-    fontWeight: 'bold',
-    marginRight: 3,
   },
   drawerSection: {
     marginTop: 15,

@@ -1,25 +1,22 @@
 import React from 'react'
 import { View, StyleSheet } from 'react-native'
-import Button from '../components/Button'
+import { Text } from 'react-native-paper'
+import { WebView } from 'react-native-webview'
 import TopBar from '../components/TopBar'
+import { theme } from '../core/theme'
 
-export default function HomeScreen({ navigation }) {
-
-
-  const iframe = '<iframe src="https://mainnet.dexsport.io/" frameborder="0" style="width: 100%;" height="600"></iframe>'; 
-
-    
-  function Iframe(props) {
-    return (<div dangerouslySetInnerHTML={ {__html:  props.iframe?props.iframe:""}} />);
-  }
+export default function HomeScreen() {
   return (
     <>
-
-<Iframe iframe={iframe} />,
-
       <TopBar title="Home" />
       <View style={styles.container}>
-      //pull predictions from PyTorch Model, running Flask
+        <WebView
+          source={{ uri: 'https://mainnet.dexsport.io/' }}
+          style={styles.webview}
+        />
+        <Text style={styles.label}>
+          Predictions powered by AI model
+        </Text>
       </View>
     </>
   )
@@ -30,5 +27,15 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  webview: {
+    width: '100%',
+    flex: 1,
+  },
+  label: {
+    fontSize: 13,
+    color: theme.colors.secondary,
+    padding: 8,
+    textAlign: 'center',
   },
 })

@@ -19,8 +19,8 @@ export default function RegisterScreen({ navigation }) {
   const [name, setName] = useState({ value: '', error: '' })
   const [email, setEmail] = useState({ value: '', error: '' })
   const [password, setPassword] = useState({ value: '', error: '' })
-  const [loading, setLoading] = useState()
-  const [error, setError] = useState()
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const onSignUpPressed = async () => {
     const nameError = nameValidator(name.value)

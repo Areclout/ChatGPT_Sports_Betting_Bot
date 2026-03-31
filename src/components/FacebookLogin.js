@@ -7,7 +7,7 @@ import { FacebookIcon } from '../assets/icons'
 import { theme } from '../core/theme'
 import { FACEBOOK_APP_ID } from '../core/config'
 
-export default function FacebookLogin() {
+export default function FacebookLogin({ setError }) {
   const signInWithFacebook = async () => {
     if (Platform.OS === 'web') {
       const provider = new firebase.auth.FacebookAuthProvider()
@@ -26,10 +26,10 @@ export default function FacebookLogin() {
         const credential = firebase.auth.FacebookAuthProvider.credential(token)
         await firebase.auth().signInWithCredential(credential)
       } else {
-        alert('Something went wrong.')
+        if (setError) setError('Facebook sign-in was cancelled.')
       }
     } catch ({ message }) {
-      alert(message)
+      if (setError) setError(message)
     }
   }
 

@@ -5,15 +5,15 @@ import { theme } from '../core/theme'
 import FacebookLogin from './FacebookLogin'
 import GoogleLogin from './GoogleLogin'
 
-export default function SocialLogins() {
+export default function SocialLogins({ setError }) {
   return (
     <View style={styles.container}>
       <View style={styles.divider}>
         <Text style={styles.dividerText}>Or connect using</Text>
       </View>
       <View style={styles.buttonsContainer}>
-        <GoogleLogin />
-        <FacebookLogin />
+        <GoogleLogin setError={setError} />
+        <FacebookLogin setError={setError} />
       </View>
     </View>
   )

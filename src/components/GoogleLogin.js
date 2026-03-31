@@ -7,7 +7,7 @@ import { GoogleLogo } from '../assets/icons'
 import { theme } from '../core/theme'
 import { ANDROID_GOOGLE_CLIENT_ID, IOS_GOOGLE_CLIENT_ID } from '../core/config'
 
-export default function GoogleLogin() {
+export default function GoogleLogin({ setError }) {
   const signInWithGoogle = async () => {
     if (Platform.OS === 'web') {
       const provider = new firebase.auth.GoogleAuthProvider()
@@ -30,10 +30,10 @@ export default function GoogleLogin() {
         )
         await firebase.auth().signInWithCredential(credential)
       } else {
-        alert('Something went wrong.')
+        if (setError) setError('Google sign-in was cancelled.')
       }
     } catch ({ message }) {
-      alert(message)
+      if (setError) setError(message)
     }
   }
 

@@ -10,7 +10,7 @@ export const signUpUser = async ({ name, email, password }) => {
     const user = await firebase
       .auth()
       .createUserWithEmailAndPassword(email, password)
-    firebase.auth().currentUser.updateProfile({
+    await firebase.auth().currentUser.updateProfile({
       displayName: name,
     })
     return { user }
