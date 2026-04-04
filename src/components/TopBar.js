@@ -18,7 +18,6 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.surface,
     borderBottomColor: theme.colors.border,
     borderBottomWidth: 1,
-    borderStyle: 'solid',
     paddingTop: 16 + getStatusBarHeight(),
     paddingBottom: 12,
     alignItems: 'center',
@@ -27,9 +26,10 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 15,
-    fontWeight: 'bold',
+    fontWeight: '800',
+    color: theme.colors.text,
     textAlign: 'center',
     textTransform: 'uppercase',
-    letterSpacing: 1,
+    letterSpacing: 1.5,
   },
 })

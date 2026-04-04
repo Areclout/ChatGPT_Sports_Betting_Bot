@@ -9,9 +9,10 @@ export default function Header(props) {
 
 const styles = StyleSheet.create({
   header: {
-    fontSize: 21,
+    fontSize: 26,
     color: theme.colors.primary,
-    fontWeight: 'bold',
+    fontWeight: '900',
     paddingVertical: 12,
+    textAlign: 'center',
   },
 })
