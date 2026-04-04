@@ -1,10 +1,10 @@
 {
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web",
+    "start": "cross-env NODE_OPTIONS=--openssl-legacy-provider expo start",
+    "android": "cross-env NODE_OPTIONS=--openssl-legacy-provider expo start --android",
+    "ios": "cross-env NODE_OPTIONS=--openssl-legacy-provider expo start --ios",
+    "web": "cross-env NODE_OPTIONS=--openssl-legacy-provider expo start --web",
     "eject": "expo eject"
   },
   "dependencies": {
@@ -35,6 +35,7 @@
   },
   "devDependencies": {
     "@babel/core": "~7.9.0",
+    "cross-env": "^7.0.3",
     "babel-eslint": "^10.1.0",
     "eslint": "^7.15.0",
     "eslint-config-airbnb": "^18.2.1",
