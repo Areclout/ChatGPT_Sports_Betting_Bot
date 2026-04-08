@@ -1,11 +1,14 @@
 import React from 'react'
-import { View, StyleSheet, KeyboardAvoidingView } from 'react-native'
+import { View, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native'
 import { theme } from '../core/theme'
 
 export default function Background({ children }) {
   return (
     <View style={styles.background}>
-      <KeyboardAvoidingView style={styles.container} behavior="padding">
+      <KeyboardAvoidingView
+        style={styles.container}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
         {children}
       </KeyboardAvoidingView>
     </View>
@@ -16,14 +19,13 @@ const styles = StyleSheet.create({
   background: {
     flex: 1,
     width: '100%',
-    backgroundColor: "#e86823",
-    
+    backgroundColor: theme.colors.background,
   },
   container: {
     flex: 1,
     padding: 20,
     width: '100%',
-    maxWidth: 340,
+    maxWidth: 360,
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',

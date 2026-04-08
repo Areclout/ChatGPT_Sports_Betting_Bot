@@ -17,8 +17,8 @@ import SocialLogins from '../components/SocialLogins'
 export default function LoginScreen({ navigation }) {
   const [email, setEmail] = useState({ value: '', error: '' })
   const [password, setPassword] = useState({ value: '', error: '' })
-  const [loading, setLoading] = useState()
-  const [error, setError] = useState()
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const onLoginPressed = async () => {
     const emailError = emailValidator(email.value)
