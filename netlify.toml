@@ -1,5 +1,5 @@
 [build]
-  command = "node --openssl-legacy-provider ./node_modules/.bin/expo build:web"
+  command = "npx expo build:web"
   publish = "web-build"
 
 [build.environment]
