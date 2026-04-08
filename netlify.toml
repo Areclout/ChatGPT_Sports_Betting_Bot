@@ -1,0 +1,7 @@
+[build]
+  command = "expo build:web"
+  publish = "web-build"
+
+[build.environment]
+  NODE_VERSION = "16"
+  NODE_OPTIONS = "--openssl-legacy-provider"
